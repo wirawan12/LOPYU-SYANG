@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Untuk Abew ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: linear-gradient(to right, #ff758c, #ff7eb3);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: white;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    margin-top: 50px;
+}
+
+img {
+    width: 260px;
+    height: 260px;
+    border-radius: 20px;
+    object-fit: cover;
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+
+h1 {
+    margin-top: 20px;
+}
+
+#typing {
+    font-size: 18px;
+    padding: 0 25px;
+    min-height: 120px;
+}
+
+button {
+    margin: 10px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: #ff4b7d;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ffe3ec;
+}
+
+/* pesan bawah */
+#pesanBawah {
+    margin-top: 20px;
+    font-size: 18px;
+    opacity: 0;
+    transition: 1s;
+}
+
+/* animasi hati */
+.heart {
+    position: absolute;
+    bottom: -10px;
+    color: pink;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <img src="wibel.jpg" alt="Wira & Abew">
+
+    <h1>Untuk Abew ❤️</h1>
+
+    <p id="typing"></p>
+
+    <!-- tombol musik -->
+    <button onclick="playMusic()">Putar Musik 🎵</button>
+
+    <!-- tombol klik -->
+    <button onclick="klikAku()">Klik ini ya 😊</button>
+
+    <!-- pesan bawah -->
+    <p id="pesanBawah"></p>
+</div>
+
+<!-- audio -->
+<audio id="music" loop>
+    <source src="pamungkas.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// typing effect
+const text = `Hai Abew...
+
+Aku Wira cuma mau bilang sesuatu...
+
+Sejak kamu hadir di hidup aku,
+semuanya berubah jadi lebih indah 🌈
+
+Kamu itu bukan sekadar seseorang...
+kamu itu alasan aku semangat setiap hari 💕
+
+Kalau suatu saat kamu ngerasa sendiri,
+ingat ya...
+
+Aku selalu ada buat kamu ❤️
+
+I love you, Abew Sayang 💖`;
+
+let i = 0;
+function typingEffect() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typingEffect, 50);
+    }
+}
+typingEffect();
+
+// play musik
+function playMusic() {
+    document.getElementById("music").play();
+}
+
+// tombol klik → muncul di bawah
+function klikAku() {
+    let pesan = document.getElementById("pesanBawah");
+    pesan.innerHTML = "Wira sayang banget sama Abew ❤️ jangan pernah pergi ya...";
+    pesan.style.opacity = 1;
+}
+
+// animasi hati
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
